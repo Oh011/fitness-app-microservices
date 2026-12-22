@@ -41,5 +41,6 @@
   <Project Path="src/Shared.Infrastructure/Shared.Infrastructure.csproj" />
   <Folder Name="/tests/">
     <Project Path="tests/Shared.Tests/Shared.Tests.csproj" />
+    <Project Path="tests/ApiGateway.Tests/ApiGateway.Tests.csproj" />
   </Folder>
 </Solution>
