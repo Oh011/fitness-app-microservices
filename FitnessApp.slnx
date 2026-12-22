@@ -21,6 +21,9 @@
   </Folder>
   <Folder Name="/ProgressTrackingService/">
     <Project Path="src/ProgressTrackingService/ProgressTrackingService.Api/ProgressTrackingService.Api.csproj" Id="f018aa4e-a2ac-4ee5-b99f-7d90deb7bf13" />
+    <Project Path="src/ProgressTrackingService/ProgressTrackingService.Application/ProgressTrackingService.Application.csproj" />
+    <Project Path="src/ProgressTrackingService/ProgressTrackingService.Domain/ProgressTrackingService.Domain.csproj" />
+    <Project Path="src/ProgressTrackingService/ProgressTrackingService.Infrastructure/ProgressTrackingService.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/SmartCoachService/">
     <Project Path="src/SmartCoachService/SmartCoachService.APi/SmartCoachService.APi.csproj" Id="4263fff5-a3a4-422a-99af-d89261d57d3b" />
@@ -46,5 +49,6 @@
     <Project Path="tests/Shared.Tests/Shared.Tests.csproj" />
     <Project Path="tests/ApiGateway.Tests/ApiGateway.Tests.csproj" />
     <Project Path="tests/UserProfileService.Tests/UserProfileService.Tests.csproj" />
+    <Project Path="tests/ProgressTrackingService.Tests/ProgressTrackingService.Tests.csproj" />
   </Folder>
 </Solution>
