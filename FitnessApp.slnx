@@ -14,7 +14,10 @@
     <Project Path="src/FCEService/FCEService.Api/FCEService.Api.csproj" Id="f3933559-e751-4bc9-8358-8759c6676d83" />
   </Folder>
   <Folder Name="/NotificationService/">
-    <Project Path="src/NotificationService/NotificationService.APi/NotificationService.APi.csproj" Id="ff9b4e6b-ff47-41cc-964f-8a9d016389f5" />
+    <Project Path="src/NotificationService/NotificationService.Api/NotificationService.Api.csproj" Id="ff9b4e6b-ff47-41cc-964f-8a9d016389f5" />
+    <Project Path="src/NotificationService/NotificationService.Application/NotificationService.Application.csproj" />
+    <Project Path="src/NotificationService/NotificationService.Domain/NotificationService.Domain.csproj" />
+    <Project Path="src/NotificationService/NotificationService.Infrastructure/NotificationService.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/NutritionService/">
     <Project Path="src/NutritionService/NutritionService.Api/NutritionService.Api.csproj" Id="73ce81f2-ae63-4b03-bc99-fd2e9a36af1f" />
@@ -54,5 +57,6 @@
     <Project Path="tests/UserProfileService.Tests/UserProfileService.Tests.csproj" />
     <Project Path="tests/ProgressTrackingService.Tests/ProgressTrackingService.Tests.csproj" />
     <Project Path="tests/SubscriptionService.Tests/SubscriptionService.Tests.csproj" />
+    <Project Path="tests/NotificationService.Tests/NotificationService.Tests.csproj" />
   </Folder>
 </Solution>
