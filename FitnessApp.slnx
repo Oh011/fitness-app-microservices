@@ -29,7 +29,10 @@
     <Project Path="src/SubscriptionService/SubscriptionService.APi/SubscriptionService.APi.csproj" Id="c2b19ba1-797f-43bf-8dfb-aa17716f8eae" />
   </Folder>
   <Folder Name="/UserProfileService/">
-    <Project Path="src/UserProfileService/UserProfileService.APi/UserProfileService.APi.csproj" Id="549297be-0270-449a-b38b-b46b4aa2d3c4" />
+    <Project Path="src/UserProfileService/UserProfileService.Api/UserProfileService.Api.csproj" Id="549297be-0270-449a-b38b-b46b4aa2d3c4" />
+    <Project Path="src/UserProfileService/UserProfileService.Application/UserProfileService.Application.csproj" />
+    <Project Path="src/UserProfileService/UserProfileService.Domain/UserProfileService.Domain.csproj" />
+    <Project Path="src/UserProfileService/UserProfileService.Infrastructure/UserProfileService.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/WorkoutService/">
     <Project Path="src/WorkoutService/WorkoutService.Api/WorkoutService.Api.csproj" Id="f2b09029-8809-44c9-908e-a6c430cf32fc" />
@@ -42,5 +45,6 @@
   <Folder Name="/tests/">
     <Project Path="tests/Shared.Tests/Shared.Tests.csproj" />
     <Project Path="tests/ApiGateway.Tests/ApiGateway.Tests.csproj" />
+    <Project Path="tests/UserProfileService.Tests/UserProfileService.Tests.csproj" />
   </Folder>
 </Solution>
