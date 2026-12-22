@@ -29,7 +29,10 @@
     <Project Path="src/SmartCoachService/SmartCoachService.APi/SmartCoachService.APi.csproj" Id="4263fff5-a3a4-422a-99af-d89261d57d3b" />
   </Folder>
   <Folder Name="/SubscriptionService/">
-    <Project Path="src/SubscriptionService/SubscriptionService.APi/SubscriptionService.APi.csproj" Id="c2b19ba1-797f-43bf-8dfb-aa17716f8eae" />
+    <Project Path="src/SubscriptionService/SubscriptionService.Api/SubscriptionService.Api.csproj" Id="c2b19ba1-797f-43bf-8dfb-aa17716f8eae" />
+    <Project Path="src/SubscriptionService/SubscriptionService.Application/SubscriptionService.Application.csproj" />
+    <Project Path="src/SubscriptionService/SubscriptionService.Domain/SubscriptionService.Domain.csproj" />
+    <Project Path="src/SubscriptionService/SubscriptionService.Infrastructure/SubscriptionService.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/UserProfileService/">
     <Project Path="src/UserProfileService/UserProfileService.Api/UserProfileService.Api.csproj" Id="549297be-0270-449a-b38b-b46b4aa2d3c4" />
@@ -50,5 +53,6 @@
     <Project Path="tests/ApiGateway.Tests/ApiGateway.Tests.csproj" />
     <Project Path="tests/UserProfileService.Tests/UserProfileService.Tests.csproj" />
     <Project Path="tests/ProgressTrackingService.Tests/ProgressTrackingService.Tests.csproj" />
+    <Project Path="tests/SubscriptionService.Tests/SubscriptionService.Tests.csproj" />
   </Folder>
 </Solution>
