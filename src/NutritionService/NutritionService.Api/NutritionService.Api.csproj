@@ -22,6 +22,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\Shared\Shared.csproj" />
+    <ProjectReference Include="..\..\Shared.Infrastructure\Shared.Infrastructure.csproj" />
     <ProjectReference Include="..\NutritionService.Application\NutritionService.Application.csproj" />
     <ProjectReference Include="..\NutritionService.Domain\NutritionService.Domain.csproj" />
     <ProjectReference Include="..\NutritionService.Infrastructure\NutritionService.Infrastructure.csproj" />
