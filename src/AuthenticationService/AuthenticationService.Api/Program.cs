@@ -2,8 +2,11 @@
 using AuthenticationService.Api.Extensions;
 using AuthenticationService.Application.DependecnyInjcetion;
 using AuthenticationService.Infrastructure.DependencyInjection;
+using AuthenticationService.Infrastructure.Persistence.Context;
 using AuthenticationService.WebAPI.Extensions;
 using Microsoft.AspNetCore.Mvc.ApiExplorer;
+using Shared.Infrastructure.HealthChecks;
+using Shared.Infrastructure.Observability;
 
 namespace AuthenticationService.Api
 {
@@ -13,6 +16,8 @@ namespace AuthenticationService.Api
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            builder.AddFitnessSerilog("AuthenticationService");
+
             // Add services to the container.
             builder.Services.AddInfrastructure(builder.Configuration);
             builder.Services.AddApplication();
@@ -20,14 +25,12 @@ namespace AuthenticationService.Api
             builder.Services.AddPresenation();
 
             builder.Services.AddControllers();
-
-
-            // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-
-
-            ;
+            builder.Services.AddFitnessHealthChecks()
+                .AddDbContextCheck<ApplicationDbContext>("sql-server", tags: [HealthCheckExtensions.ReadyTag]);
 
             var app = builder.Build();
+
+            app.UseFitnessObservability();
 
             // Configure the HTTP request pipeline.
 
@@ -59,6 +62,7 @@ namespace AuthenticationService.Api
             app.UseAuthorization();
 
 
+            app.MapFitnessHealthChecks();
             app.MapControllers();
 
             await app.SeedDataBaseAsync();

@@ -15,6 +15,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="WorkoutService.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\Shared\Shared.csproj" />
     <ProjectReference Include="..\WorkoutService.Application\WorkoutService.Application.csproj" />
     <ProjectReference Include="..\WorkoutService.Domain\WorkoutService.Domain.csproj" />

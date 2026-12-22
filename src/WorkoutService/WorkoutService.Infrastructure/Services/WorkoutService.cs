@@ -72,6 +72,12 @@ internal class WorkoutService : IWorkoutService
         if (workout is null)
             return Result<WorkoutSessionDto>.NotFound("Workout not found.");
 
+        // Idempotent: return existing active session for this user and workout if already started
+        var existingActive = await _context.WorkoutSessions
+            .FirstOrDefaultAsync(s => s.WorkoutId == workoutId && s.UserId == userId && s.Status == SessionStatus.InProgress);
+        if (existingActive is not null)
+            return Result<WorkoutSessionDto>.Success(MapToSessionDto(existingActive), "Active workout session already exists.");
+
         var session = new WorkoutSession
         {
             Id = Guid.NewGuid(),
