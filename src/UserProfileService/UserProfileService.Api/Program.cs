@@ -1,34 +1,71 @@
+using System.Text;
+using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using Shared.Infrastructure.HealthChecks;
+using Shared.Infrastructure.Observability;
+using UserProfileService.Infrastructure.DependencyInjection;
+using UserProfileService.Infrastructure.Persistence;
 
-namespace UserProfileService.APi
-{
-    public class Program
+var builder = WebApplication.CreateBuilder(args);
+
+builder.AddFitnessSerilog("UserProfileService");
+
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
     {
-        public static void Main(string[] args)
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+        options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+    });
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+builder.Services.AddUserProfileInfrastructure(builder.Configuration);
+
+var jwtSection = builder.Configuration.GetSection("JwtOptions");
+var secretKey = jwtSection["SecretKey"] ?? string.Empty;
+var issuer = jwtSection["Issuer"] ?? string.Empty;
+var audience = jwtSection["Audience"] ?? jwtSection["Audiance"] ?? string.Empty;
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.MapInboundClaims = false;
+        options.TokenValidationParameters = new TokenValidationParameters
         {
-            var builder = WebApplication.CreateBuilder(args);
+            ValidateIssuer = !string.IsNullOrWhiteSpace(issuer),
+            ValidIssuer = issuer,
+            ValidateAudience = !string.IsNullOrWhiteSpace(audience),
+            ValidAudience = audience,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = !string.IsNullOrWhiteSpace(secretKey),
+            IssuerSigningKey = string.IsNullOrWhiteSpace(secretKey)
+                ? null
+                : new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey)),
+            ClockSkew = TimeSpan.Zero
+        };
+    });
 
-            // Add services to the container.
+builder.Services.AddAuthorization();
 
-            builder.Services.AddControllers();
-            // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-            builder.Services.AddOpenApi();
+builder.Services.AddFitnessHealthChecks()
+    .AddDbContextCheck<UserProfileDbContext>("sql-server", tags: [HealthCheckExtensions.ReadyTag])
+    .AddRedisReadinessCheck();
 
-            var app = builder.Build();
+var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
-            if (app.Environment.IsDevelopment())
-            {
-                app.MapOpenApi();
-            }
+app.UseFitnessObservability();
 
-            app.UseHttpsRedirection();
-
-            app.UseAuthorization();
-
-
-            app.MapControllers();
-
-            app.Run();
-        }
-    }
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
+
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapFitnessHealthChecks();
+app.MapControllers();
+
+app.Run();
