@@ -38,4 +38,8 @@
     <Build />
   </Project>
   <Project Path="src/Shared/Shared.csproj" />
+  <Project Path="src/Shared.Infrastructure/Shared.Infrastructure.csproj" />
+  <Folder Name="/tests/">
+    <Project Path="tests/Shared.Tests/Shared.Tests.csproj" />
+  </Folder>
 </Solution>
