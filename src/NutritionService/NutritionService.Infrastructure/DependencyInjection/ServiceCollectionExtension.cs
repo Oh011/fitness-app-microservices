@@ -6,6 +6,7 @@ using NutritionService.Application.Abstractions.Services;
 using NutritionService.Infrastructure.DataSeeding;
 using NutritionService.Infrastructure.Persistence.Context;
 using NutritionService.Infrastructure.Services;
+using Shared.Infrastructure.Resilience;
 
 namespace NutritionService.Infrastructure.DependencyInjection;
 
@@ -27,7 +28,8 @@ public static class ServiceCollectionExtension
         {
             client.BaseAddress = new Uri(configuration["FceApi:BaseUrl"] ?? "http://fce-service:8080");
             client.Timeout = TimeSpan.FromSeconds(10);
-        });
+        })
+        .AddFitnessResilience(retryCount: 3, circuitBreakerFailures: 5, breakDurationSeconds: 30);
 
         return services;
     }
