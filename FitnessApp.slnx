@@ -58,5 +58,9 @@
     <Project Path="tests/ProgressTrackingService.Tests/ProgressTrackingService.Tests.csproj" />
     <Project Path="tests/SubscriptionService.Tests/SubscriptionService.Tests.csproj" />
     <Project Path="tests/NotificationService.Tests/NotificationService.Tests.csproj" />
+    <Project Path="tests/AuthenticationService.Tests/AuthenticationService.Tests.csproj" />
+    <Project Path="tests/FCEService.Tests/FCEService.Tests.csproj" />
+    <Project Path="tests/WorkoutService.Tests/WorkoutService.Tests.csproj" />
+    <Project Path="tests/NutritionService.Tests/NutritionService.Tests.csproj" />
   </Folder>
 </Solution>
