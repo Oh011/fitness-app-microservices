@@ -1,6 +1,9 @@
 using FCEService.Api.Extensions;
 using FCEService.Application.DependencyInjection;
 using FCEService.Infrastructure.DependencyInjection;
+using FCEService.Infrastructure.Persistence.Context;
+using Shared.Infrastructure.HealthChecks;
+using Shared.Infrastructure.Observability;
 
 namespace FCEService.Api
 {
@@ -10,11 +13,17 @@ namespace FCEService.Api
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            builder.AddFitnessSerilog("FCEService");
+
             builder.Services.AddFCEInfrastructure(builder.Configuration);
             builder.Services.AddFCEApplication();
             builder.Services.AddFCEPresentation(builder.Configuration);
+            builder.Services.AddFitnessHealthChecks()
+                .AddDbContextCheck<FCEDbContext>("sql-server", tags: [HealthCheckExtensions.ReadyTag]);
 
             var app = builder.Build();
+
+            app.UseFitnessObservability();
 
             // Configure the HTTP request pipeline.
             app.UseSwagger();
@@ -24,6 +33,7 @@ namespace FCEService.Api
             app.UseAuthentication();
             app.UseAuthorization();
 
+            app.MapFitnessHealthChecks();
             app.MapControllers();
 
             await app.SeedDatabaseAsync();

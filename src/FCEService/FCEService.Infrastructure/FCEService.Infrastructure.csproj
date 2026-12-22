@@ -1,6 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <InternalsVisibleTo Include="FCEService.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\FCEService.Application\FCEService.Application.csproj" />
     <ProjectReference Include="..\FCEService.Domain\FCEService.Domain.csproj" />
     <ProjectReference Include="..\..\Shared\Shared.csproj" />

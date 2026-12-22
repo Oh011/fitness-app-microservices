@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Shared\Shared.csproj" />
+    <ProjectReference Include="..\..\Shared.Infrastructure\Shared.Infrastructure.csproj" />
     <ProjectReference Include="..\FCEService.Application\FCEService.Application.csproj" />
     <ProjectReference Include="..\FCEService.Domain\FCEService.Domain.csproj" />
     <ProjectReference Include="..\FCEService.Infrastructure\FCEService.Infrastructure.csproj" />
